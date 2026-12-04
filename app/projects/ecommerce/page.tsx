@@ -1,6 +1,7 @@
 
 "use client";
 
+import Image from "next/image";
 import { useMemo, useState } from "react";
 
 type Product = {
@@ -158,15 +159,26 @@ export default function EcommerceProject() {
       {/* Navigation */}
       <header className="sticky top-0 z-40 border-b border-[#e9e4dc] bg-[#faf8f4]/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8">
-          <a href="#home" className="text-xl font-semibold tracking-[0.12em] sm:text-2xl">
+          <a
+            href="#home"
+            className="text-xl font-semibold tracking-[0.12em] sm:text-2xl"
+          >
             MAISON <span className="font-light">ÉLÉGANCE.</span>
           </a>
 
           <nav className="hidden items-center gap-8 text-xs tracking-[0.12em] md:flex">
-            <a href="#home" className="transition hover:text-[#9b7653]">HOME</a>
-            <a href="#collection" className="transition hover:text-[#9b7653]">COLLECTION</a>
-            <a href="#story" className="transition hover:text-[#9b7653]">OUR STORY</a>
-            <a href="#contact" className="transition hover:text-[#9b7653]">CONTACT</a>
+            <a href="#home" className="transition hover:text-[#9b7653]">
+              HOME
+            </a>
+            <a href="#collection" className="transition hover:text-[#9b7653]">
+              COLLECTION
+            </a>
+            <a href="#story" className="transition hover:text-[#9b7653]">
+              OUR STORY
+            </a>
+            <a href="#contact" className="transition hover:text-[#9b7653]">
+              CONTACT
+            </a>
           </nav>
 
           <button
@@ -183,10 +195,14 @@ export default function EcommerceProject() {
         id="home"
         className="relative flex min-h-[570px] items-center overflow-hidden bg-[#d9d0c3] sm:min-h-[650px]"
       >
-        <img
+        <Image
           src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1800"
           alt="Contemporary fashion collection"
-          className="absolute inset-0 h-full w-full object-cover object-center"
+          fill
+          priority
+          unoptimized
+          sizes="100vw"
+          className="object-cover object-center"
         />
 
         <div className="absolute inset-0 bg-black/35" />
@@ -233,7 +249,10 @@ export default function EcommerceProject() {
       </section>
 
       {/* Products */}
-      <section id="collection" className="mx-auto max-w-7xl px-5 pb-24 sm:px-8">
+      <section
+        id="collection"
+        className="mx-auto max-w-7xl px-5 pb-24 sm:px-8"
+      >
         <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <p className="text-[10px] tracking-[0.3em] text-[#9b7653]">
@@ -282,10 +301,13 @@ export default function EcommerceProject() {
             {filteredProducts.map((product) => (
               <article key={product.id} className="group">
                 <div className="relative aspect-[3/4] overflow-hidden bg-[#eee9e2]">
-                  <img
+                  <Image
                     src={product.image}
                     alt={product.name}
-                    className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                    fill
+                    unoptimized
+                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                    className="object-cover transition duration-700 group-hover:scale-105"
                   />
 
                   {product.tag && (
@@ -347,11 +369,14 @@ export default function EcommerceProject() {
 
       {/* Brand story */}
       <section id="story" className="grid bg-[#eae4da] md:grid-cols-2">
-        <div className="min-h-[350px]">
-          <img
+        <div className="relative min-h-[350px]">
+          <Image
             src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200"
             alt="Elegant fashion boutique interior"
-            className="h-full min-h-[350px] w-full object-cover"
+            fill
+            unoptimized
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className="object-cover"
           />
         </div>
 
@@ -409,13 +434,19 @@ export default function EcommerceProject() {
         </p>
 
         <div className="mt-8 flex justify-center gap-6 text-[10px] tracking-widest text-white/70">
-          <a href="#home" className="hover:text-white">HOME</a>
-          <a href="#collection" className="hover:text-white">SHOP</a>
-          <a href="#story" className="hover:text-white">ABOUT</a>
+          <a href="#home" className="hover:text-white">
+            HOME
+          </a>
+          <a href="#collection" className="hover:text-white">
+            SHOP
+          </a>
+          <a href="#story" className="hover:text-white">
+            ABOUT
+          </a>
         </div>
 
         <p className="mt-10 text-[10px] text-white/40">
-          © {new Date().getFullYear()} Maison Élégance. Portfolio demonstration.
+          © 2026 Maison Élégance. Portfolio demonstration.
         </p>
       </footer>
 
@@ -472,9 +503,12 @@ export default function EcommerceProject() {
                   <div className="space-y-6">
                     {cartItems.map((product) => (
                       <div key={product.id} className="flex gap-4">
-                        <img
+                        <Image
                           src={product.image}
                           alt={product.name}
+                          width={80}
+                          height={112}
+                          unoptimized
                           className="h-28 w-20 bg-[#eee9e2] object-cover"
                         />
 

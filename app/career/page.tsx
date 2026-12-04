@@ -1,6 +1,7 @@
 
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 
 export default function CareerPage() {
@@ -75,16 +76,16 @@ export default function CareerPage() {
     <main className="min-h-screen bg-[#080d19] text-white">
       <header className="border-b border-white/10">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6">
-          <a href="/" className="text-xl font-bold tracking-wider">
+          <Link href="/" className="text-xl font-bold tracking-wider">
             T<span className="text-cyan-400">.</span>BASBUNAR
-          </a>
+          </Link>
 
           <nav className="hidden items-center gap-7 text-sm text-gray-300 md:flex">
-            <a href="/">{t.home}</a>
-            <a href="/about">{t.about}</a>
-            <a href="/skills">{t.skills}</a>
-            <a href="/projects">{t.projects}</a>
-            <a href="/contact">{t.contact}</a>
+            <Link href="/">{t.home}</Link>
+            <Link href="/about">{t.about}</Link>
+            <Link href="/skills">{t.skills}</Link>
+            <Link href="/projects">{t.projects}</Link>
+            <Link href="/contact">{t.contact}</Link>
           </nav>
 
           <div className="flex gap-2 text-sm">
@@ -175,12 +176,12 @@ export default function CareerPage() {
       <section className="px-6 py-20 text-center">
         <h2 className="mb-4 text-3xl font-bold">{t.opportunity}</h2>
         <p className="mb-8 text-gray-400">{t.opportunityText}</p>
-        <a
+        <Link
           href="/contact"
           className="inline-block rounded-lg bg-cyan-400 px-8 py-4 font-semibold text-[#080d19] hover:bg-cyan-300"
         >
           {t.button}
-        </a>
+        </Link>
       </section>
 
       <footer className="border-t border-white/10 px-6 py-8 text-center text-sm text-gray-500">

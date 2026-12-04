@@ -60,7 +60,8 @@ export default function TaskManagerPage() {
         const parsedTasks = JSON.parse(savedTasks);
 
         if (Array.isArray(parsedTasks)) {
-          setTasks(parsedTasks);
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  setTasks(parsedTasks);
         }
       }
     } catch {

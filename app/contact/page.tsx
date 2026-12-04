@@ -1,6 +1,7 @@
 
 "use client";
 
+import Link from "next/link";
 import { useLanguage } from "../components/useLanguage";
 
 export default function ContactPage() {
@@ -195,9 +196,9 @@ export default function ContactPage() {
         </div>
 
         <div className="mt-16">
-          <a href="/" className="text-sm text-gray-400 hover:text-cyan-400">
+          <Link href="/" className="text-sm text-gray-400 hover:text-cyan-400">
             ← {t.back}
-          </a>
+          </Link>
         </div>
       </section>
     </main>

@@ -1,45 +1,41 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 export type Language = "FR" | "EN";
 
+const STORAGE_KEY = "tayyib-language";
+
+function getLanguage(): Language {
+  const saved = window.localStorage.getItem(STORAGE_KEY);
+
+  return saved === "EN" ? "EN" : "FR";
+}
+
+function getServerLanguage(): Language {
+  return "FR";
+}
+
+function subscribe(callback: () => void) {
+  window.addEventListener("storage", callback);
+  window.addEventListener("language-change", callback);
+
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener("language-change", callback);
+  };
+}
+
 export function useLanguage() {
-  const [language, setLanguageState] = useState<Language>("FR");
-
-  useEffect(() => {
-    const savedLanguage = window.localStorage.getItem("tayyib-language");
-
-    if (savedLanguage === "FR" || savedLanguage === "EN") {
-      setLanguageState(savedLanguage);
-    }
-
-    const syncLanguage = () => {
-      const saved = window.localStorage.getItem("tayyib-language");
-
-      if (saved === "FR" || saved === "EN") {
-        setLanguageState(saved);
-      }
-    };
-
-    window.addEventListener("language-change", syncLanguage);
-    window.addEventListener("storage", syncLanguage);
-
-    return () => {
-      window.removeEventListener("language-change", syncLanguage);
-      window.removeEventListener("storage", syncLanguage);
-    };
-  }, []);
-
-  useEffect(() => {
-    document.documentElement.lang =
-      language === "FR" ? "fr" : "en";
-  }, [language]);
+  const language = useSyncExternalStore(
+    subscribe,
+    getLanguage,
+    getServerLanguage
+  );
 
   function setLanguage(nextLanguage: Language) {
-    setLanguageState(nextLanguage);
-    window.localStorage.setItem("tayyib-language", nextLanguage);
+    window.localStorage.setItem(STORAGE_KEY, nextLanguage);
     window.dispatchEvent(new Event("language-change"));
   }
 

@@ -1,6 +1,7 @@
 
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { Suspense } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -67,8 +68,16 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
-        <SiteHeader />
+        <Suspense
+          fallback={
+            <header className="h-[73px] border-b border-white/10 bg-[#080d19]" />
+          }
+        >
+          <SiteHeader />
+        </Suspense>
+
         <div className="flex-1">{children}</div>
+
         <SiteFooter />
       </body>
     </html>

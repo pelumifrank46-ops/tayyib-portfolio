@@ -1,6 +1,7 @@
 
 "use client";
 
+import Link from "next/link";
 import { useLanguage } from "../components/useLanguage";
 
 export default function ApplicationsPage() {
@@ -149,19 +150,19 @@ export default function ApplicationsPage() {
         </div>
 
         <div className="mt-16 flex flex-wrap items-center justify-between gap-6">
-          <a
+          <Link
             href="/"
             className="text-sm text-gray-400 transition hover:text-cyan-400"
           >
             ← {t.back}
-          </a>
+          </Link>
 
-          <a
+          <Link
             href="/contact"
             className="rounded-full bg-cyan-400 px-7 py-4 font-bold text-[#090d14] transition hover:bg-cyan-300"
           >
             {t.contact} ↗
-          </a>
+          </Link>
         </div>
       </section>
     </main>

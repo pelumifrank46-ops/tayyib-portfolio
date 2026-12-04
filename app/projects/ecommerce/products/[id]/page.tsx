@@ -1,6 +1,7 @@
 
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useState } from "react";
@@ -106,12 +107,14 @@ export default function ProductDetailsPage() {
   );
 
   function addToBag() {
+    if (!product) return;
+
     const existingCart = JSON.parse(
       localStorage.getItem("maison-cart") || "{}"
     );
 
-    existingCart[product!.id] =
-      (existingCart[product!.id] || 0) + quantity;
+    existingCart[product.id] =
+      (existingCart[product.id] || 0) + quantity;
 
     localStorage.setItem(
       "maison-cart",
@@ -168,11 +171,14 @@ export default function ProductDetailsPage() {
         </div>
 
         <div className="grid gap-12 md:grid-cols-2 md:gap-20">
-          <div className="bg-[#eee9e2]">
-            <img
+          <div className="relative min-h-[420px] bg-[#eee9e2]">
+            <Image
               src={product.image}
               alt={product.name}
-              className="h-full max-h-[750px] min-h-[420px] w-full object-cover"
+              fill
+              unoptimized
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="max-h-[750px] object-cover"
             />
           </div>
 
