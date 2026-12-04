@@ -123,8 +123,7 @@ export default function SiteFooter() {
       </div>
 
       <div className="border-t border-white/10 px-6 py-6 text-center text-xs text-gray-500">
-        © {new Date().getFullYear()} Tayyib BASBUNAR. {t.rights}
-      </div>
+© 2026 Tayyib BASBUNAR. {t.rights}      </div>
     </footer>
   );
 }
