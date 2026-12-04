@@ -51,13 +51,16 @@ export default function SiteHeader() {
   ];
 
   const linkClass = (href: string) =>
-    `text-sm font-medium text-white transition-colors hover:text-cyan-400 ${
-      pathname === href ? "font-bold" : ""
+    `whitespace-nowrap text-sm font-bold text-white transition-colors hover:text-cyan-400 ${
+      pathname === href
+        ? "text-cyan-400"
+        : ""
     }`;
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#080d19]/95 backdrop-blur-xl">
+    <header className="sticky top-0 z-[100] border-b border-white/15 bg-[#080d19] shadow-lg">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 sm:px-6">
+
         <Link
           href="/"
           className="shrink-0 text-lg font-bold tracking-wider sm:text-xl"
@@ -69,7 +72,7 @@ export default function SiteHeader() {
 
         <nav
           aria-label={language === "FR" ? "Navigation principale" : "Main navigation"}
-          className="hidden items-center gap-4 lg:flex xl:gap-5"
+          className="relative z-10 hidden items-center gap-4 rounded-xl border border-white/15 bg-[#17243a] px-4 py-3 shadow-lg lg:flex xl:gap-5"
         >
           {links.map((link) => (
             <Link
@@ -85,7 +88,7 @@ export default function SiteHeader() {
 
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <div
-            className="flex gap-1 rounded-lg border border-white/10 p-1"
+            className="flex gap-1 rounded-lg border border-white/15 p-1"
             role="group"
             aria-label={t.language}
           >
@@ -93,10 +96,10 @@ export default function SiteHeader() {
               type="button"
               onClick={() => setLanguage("FR")}
               aria-pressed={language === "FR"}
-              className={`rounded-md px-2.5 py-2 text-xs font-semibold transition sm:px-3 ${
+              className={`rounded-md px-2.5 py-2 text-xs font-bold transition sm:px-3 ${
                 language === "FR"
                   ? "bg-cyan-400 text-[#080d19]"
-                  : "text-gray-400 hover:text-white"
+                  : "text-white hover:bg-white/10"
               }`}
             >
               FR
@@ -106,10 +109,10 @@ export default function SiteHeader() {
               type="button"
               onClick={() => setLanguage("EN")}
               aria-pressed={language === "EN"}
-              className={`rounded-md px-2.5 py-2 text-xs font-semibold transition sm:px-3 ${
+              className={`rounded-md px-2.5 py-2 text-xs font-bold transition sm:px-3 ${
                 language === "EN"
                   ? "bg-cyan-400 text-[#080d19]"
-                  : "text-gray-400 hover:text-white"
+                  : "text-white hover:bg-white/10"
               }`}
             >
               EN
@@ -119,7 +122,7 @@ export default function SiteHeader() {
           <button
             type="button"
             onClick={() => setMenuOpen(!menuOpen)}
-            className="rounded-lg border border-white/10 px-3 py-2 text-xl text-white transition hover:border-cyan-400 lg:hidden"
+            className="rounded-lg border border-white/20 px-3 py-2 text-xl font-bold text-white transition hover:border-cyan-400 lg:hidden"
             aria-label={menuOpen ? t.close : t.menu}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
@@ -133,7 +136,7 @@ export default function SiteHeader() {
         <nav
           id="mobile-navigation"
           aria-label={language === "FR" ? "Navigation mobile" : "Mobile navigation"}
-          className="border-t border-white/10 bg-[#0c1423] px-6 py-5 lg:hidden"
+          className="relative z-20 border-t border-white/15 bg-[#17243a] px-6 py-5 shadow-xl lg:hidden"
         >
           <div className="mx-auto flex max-w-7xl flex-col gap-5">
             {links.map((link) => (
@@ -142,7 +145,7 @@ export default function SiteHeader() {
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
                 aria-current={pathname === link.href ? "page" : undefined}
-                className={linkClass(link.href)}
+                className="text-sm font-bold text-white transition-colors hover:text-cyan-400"
               >
                 {link.label}
               </Link>
