@@ -51,10 +51,8 @@ export default function SiteHeader() {
   ];
 
   const linkClass = (href: string) =>
-    `text-sm transition-colors hover:text-cyan-400 ${
-      pathname === href
-        ? "font-semibold text-cyan-400"
-        : "text-gray-300"
+    `text-sm font-medium text-white transition-colors hover:text-cyan-400 ${
+      pathname === href ? "font-bold" : ""
     }`;
 
   return (
