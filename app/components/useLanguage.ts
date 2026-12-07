@@ -1,7 +1,6 @@
-
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 
 export type Language = "FR" | "EN";
 
@@ -9,7 +8,6 @@ const STORAGE_KEY = "tayyib-language";
 
 function getLanguage(): Language {
   const saved = window.localStorage.getItem(STORAGE_KEY);
-
   return saved === "EN" ? "EN" : "FR";
 }
 
@@ -33,6 +31,10 @@ export function useLanguage() {
     getLanguage,
     getServerLanguage
   );
+
+  useEffect(() => {
+    document.documentElement.lang = language === "FR" ? "fr" : "en";
+  }, [language]);
 
   function setLanguage(nextLanguage: Language) {
     window.localStorage.setItem(STORAGE_KEY, nextLanguage);

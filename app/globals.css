@@ -2,12 +2,14 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #111827;
-  --primary: #2563eb;
-  --muted: #64748b;
-  --surface: #f8fafc;
-  --border: #e5e7eb;
+  --background: #000000;
+  --foreground: #ffffff;
+  --primary: #176bff;
+  --primary-light: #55a0ff;
+  --surface: #080808;
+  --surface-raised: #0d0d0d;
+  --border: rgba(255, 255, 255, 0.12);
+  --muted: #ffffff;
 }
 
 @theme inline {
@@ -23,20 +25,21 @@
 
 html {
   scroll-behavior: smooth;
+  background: #000000;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--background);
-  color: var(--foreground);
+  background: #000000;
+  color: #ffffff;
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: #dbeafe;
-  color: #1e3a8a;
+  background: #176bff;
+  color: #ffffff;
 }
 
 a {
@@ -46,7 +49,8 @@ a {
 
 button,
 input,
-textarea {
+textarea,
+select {
   font: inherit;
 }
 
@@ -60,6 +64,29 @@ img {
 }
 
 :focus-visible {
-  outline: 3px solid #93c5fd;
-  outline-offset: 3px;
+  outline: 2px solid #55a0ff;
+  outline-offset: 4px;
+}
+
+::placeholder {
+  color: #ffffff;
+  opacity: 0.65;
+}
+
+.blue-glow {
+  box-shadow: 0 0 25px rgba(23, 107, 255, 0.25),
+              0 0 70px rgba(23, 107, 255, 0.12);
+}
+
+.blue-text {
+  color: #55a0ff;
+  text-shadow: 0 0 25px rgba(23, 107, 255, 0.5);
+}
+
+.section-black {
+  background: #000000;
+}
+
+.section-dark {
+  background: #080808;
 }

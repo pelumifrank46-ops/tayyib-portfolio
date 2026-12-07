@@ -1,129 +1,100 @@
 
-"use client";
-
 import Link from "next/link";
-import { useLanguage } from "./useLanguage";
+
+const footerLinks = [
+  { label: "Accueil", href: "/" },
+  { label: "À propos", href: "/about" },
+  { label: "Compétences", href: "/skills" },
+  { label: "Projets", href: "/projects" },
+  { label: "Parcours", href: "/experience" },
+  { label: "Contact", href: "/contact" },
+];
 
 export default function SiteFooter() {
-  const { language } = useLanguage();
-
-  const t = {
-    FR: {
-      description:
-        "Développeur Front-End passionné par la création d'expériences web modernes et intuitives.",
-      navigation: "Navigation",
-      contact: "Contact",
-      home: "Accueil",
-      about: "À propos",
-      skills: "Compétences",
-      projects: "Projets",
-      applications: "Applications",
-      career: "Parcours",
-      rights: "Tous droits réservés.",
-    },
-    EN: {
-      description:
-        "Front-End Developer passionate about creating modern and intuitive web experiences.",
-      navigation: "Navigation",
-      contact: "Contact",
-      home: "Home",
-      about: "About",
-      skills: "Skills",
-      projects: "Projects",
-      applications: "Applications",
-      career: "Career",
-      rights: "All rights reserved.",
-    },
-  }[language];
-
-  const links = [
-    { href: "/", label: t.home },
-    { href: "/about", label: t.about },
-    { href: "/skills", label: t.skills },
-    { href: "/projects", label: t.projects },
-    { href: "/applications", label: t.applications },
-    { href: "/experience", label: t.career },
-    { href: "/contact", label: t.contact },
-  ];
-
   return (
-    <footer className="border-t border-white/10 bg-[#080d19]">
-      <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-3">
-        <div>
-          <Link href="/" className="text-xl font-bold tracking-wider">
-            T<span className="text-cyan-400">.</span>BASBUNAR
-          </Link>
+    <footer className="border-t border-white/10 bg-black text-white">
+      <div className="mx-auto max-w-7xl px-6 py-16 lg:px-12">
+        <div className="grid gap-12 md:grid-cols-[1.3fr_1fr_1fr]">
+          <div>
+            <Link href="/" className="inline-flex items-center gap-3">
+              <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-blue-500/40 bg-blue-500/10 text-lg font-black text-white shadow-[0_0_25px_rgba(23,107,255,0.18)]">
+                CB
+              </span>
+              <span className="text-lg font-bold tracking-wide">
+                Tayyib <span className="text-blue-400">BASBUNAR</span>
+              </span>
+            </Link>
 
-          <p className="mt-5 max-w-sm text-sm leading-7 text-gray-400">
-            {t.description}
-          </p>
-
-          <div className="mt-7 flex gap-4 text-sm">
-            <a
-              href="https://github.com/tbasdev57"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-400 transition hover:text-cyan-400"
-            >
-              GitHub ↗
-            </a>
-
-            <a
-              href="https://www.linkedin.com/in/tayyib-basbunar/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-400 transition hover:text-cyan-400"
-            >
-              LinkedIn ↗
-            </a>
+            <p className="mt-6 max-w-sm text-sm leading-7 text-white/65">
+              Développeur Front-End Junior basé à Paris. Je conçois des
+              expériences web modernes, accessibles et pensées pour
+              répondre à des besoins concrets.
+            </p>
           </div>
-        </div>
 
-        <div>
-          <h3 className="mb-6 font-semibold text-white">
-            {t.navigation}
-          </h3>
-
-          <div className="grid grid-cols-2 gap-4 text-sm text-gray-400">
-            {links.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="transition hover:text-cyan-400"
-              >
-                {link.label}
-              </Link>
-            ))}
+          <div>
+            <h2 className="mb-6 text-sm font-bold uppercase tracking-[0.2em] text-blue-400">
+              Navigation
+            </h2>
+            <ul className="space-y-4">
+              {footerLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-white/65 transition-colors hover:text-blue-400"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
 
-        <div>
-          <h3 className="mb-6 font-semibold text-white">
-            {t.contact}
-          </h3>
+          <div>
+            <h2 className="mb-6 text-sm font-bold uppercase tracking-[0.2em] text-blue-400">
+              Me contacter
+            </h2>
 
-          <div className="space-y-4 text-sm text-gray-400">
             <a
               href="mailto:basbunartayyib@gmail.com"
-              className="block break-all transition hover:text-cyan-400"
+              className="block break-all text-sm text-white/75 transition-colors hover:text-blue-400"
             >
               basbunartayyib@gmail.com
             </a>
 
             <a
               href="tel:+33783072540"
-              className="block transition hover:text-cyan-400"
+              className="mt-4 block text-sm text-white/75 transition-colors hover:text-blue-400"
             >
               +33 7 83 07 25 40
             </a>
 
-            <p>Paris, France</p>
+            <div className="mt-7 flex flex-wrap gap-4">
+              <a
+                href="https://github.com/tbasdev57"
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-lg border border-white/15 px-4 py-2 text-sm text-white/75 transition hover:border-blue-500 hover:text-blue-400"
+              >
+                GitHub ↗
+              </a>
+              <a
+                href="https://www.linkedin.com/in/tayyib-basbunar/"
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-lg border border-white/15 px-4 py-2 text-sm text-white/75 transition hover:border-blue-500 hover:text-blue-400"
+              >
+                LinkedIn ↗
+              </a>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div className="border-t border-white/10 px-6 py-6 text-center text-xs text-gray-500">
-© 2026 Tayyib BASBUNAR. {t.rights}      </div>
+        <div className="mt-14 flex flex-col justify-between gap-4 border-t border-white/10 pt-7 text-xs text-white/45 sm:flex-row">
+          <p>© 2026 Tayyib BASBUNAR. Tous droits réservés.</p>
+          <p>Conçu avec passion et précision.</p>
+        </div>
+      </div>
     </footer>
   );
 }

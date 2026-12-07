@@ -1,179 +1,148 @@
 
-"use client";
-
 import Link from "next/link";
-import { useLanguage } from "../components/useLanguage";
+
+const skillGroups = [
+  {
+    number: "01",
+    title: "Développement Front-End",
+    description:
+      "Création d'interfaces web modernes, interactives et adaptées aux différents écrans.",
+    skills: ["JavaScript", "TypeScript", "React", "Next.js", "React Native"],
+  },
+  {
+    number: "02",
+    title: "Gestion des données et état",
+    description:
+      "Organisation des données et gestion des états dans les applications.",
+    skills: ["Redux", "MySQL", "MongoDB"],
+  },
+  {
+    number: "03",
+    title: "Communication et API",
+    description:
+      "Échange de données entre les applications et les services externes.",
+    skills: ["REST API", "GraphQL"],
+  },
+];
 
 export default function SkillsPage() {
-  const { language } = useLanguage();
-
-  const content = {
-    FR: {
-      label: "MES COMPÉTENCES",
-      title: "Les technologies au service des idées.",
-      intro:
-        "Je développe mes compétences techniques à travers la pratique, l'apprentissage continu et la réalisation de projets concrets.",
-      frontend: "Développement Front-End",
-      mobile: "Développement Mobile",
-      tools: "Outils & Environnement",
-      workflow: "Méthodes de travail",
-      levels: "Technologies maîtrisées et étudiées",
-      categories: [
-        {
-          title: "Front-End",
-          description: "Création d'interfaces web modernes, interactives et responsives.",
-          skills: ["HTML5", "CSS3", "JavaScript", "TypeScript", "React.js", "Next.js", "Tailwind CSS"],
-        },
-        {
-          title: "Développement Mobile",
-          description: "Exploration du développement d'applications mobiles.",
-          skills: ["React Native"],
-        },
-        {
-          title: "Outils & Environnement",
-          description: "Outils utilisés pour développer, organiser et gérer les projets.",
-          skills: ["Git", "GitHub", "VS Code", "npm", "Figma"],
-        },
-        {
-          title: "Méthodes de travail",
-          description: "Principes essentiels pour produire un code de qualité.",
-          skills: ["Responsive Design", "Clean Code", "Debugging", "Component Architecture", "Problem Solving"],
-        },
-      ],
-      note: "Une compétence se construit avec la pratique.",
-      noteText:
-        "Je continue d'apprendre, d'expérimenter et de renforcer mes connaissances afin de progresser en tant que développeur Front-End.",
-      back: "Retour à l'accueil",
-      contact: "Me contacter",
-    },
-    EN: {
-      label: "MY SKILLS",
-      title: "Technology turning ideas into reality.",
-      intro:
-        "I develop my technical skills through practice, continuous learning and building real-world projects.",
-      frontend: "Front-End Development",
-      mobile: "Mobile Development",
-      tools: "Tools & Environment",
-      workflow: "Development Practices",
-      levels: "Technologies explored and studied",
-      categories: [
-        {
-          title: "Front-End",
-          description: "Building modern, interactive and responsive web interfaces.",
-          skills: ["HTML5", "CSS3", "JavaScript", "TypeScript", "React.js", "Next.js", "Tailwind CSS"],
-        },
-        {
-          title: "Mobile Development",
-          description: "Exploring mobile application development.",
-          skills: ["React Native"],
-        },
-        {
-          title: "Tools & Environment",
-          description: "Tools used to build, organize and manage development projects.",
-          skills: ["Git", "GitHub", "VS Code", "npm", "Figma"],
-        },
-        {
-          title: "Development Practices",
-          description: "Essential principles for producing quality code.",
-          skills: ["Responsive Design", "Clean Code", "Debugging", "Component Architecture", "Problem Solving"],
-        },
-      ],
-      note: "Skills are built through practice.",
-      noteText:
-        "I continue learning, experimenting and strengthening my knowledge to grow as a Front-End Developer.",
-      back: "Back to home",
-      contact: "Contact me",
-    },
-  };
-
-  const t = content[language];
-
   return (
-    <main className="min-h-screen bg-[#090d14] text-white">
-      <section className="mx-auto max-w-7xl px-6 py-24 lg:py-32">
-        <p className="mb-7 text-xs font-bold tracking-[0.35em] text-cyan-400">
-          {t.label}
-        </p>
+    <main className="min-h-screen overflow-hidden bg-black text-white">
+      <section className="relative border-b border-white/10 px-6 pb-20 pt-28 sm:px-10 lg:px-16 lg:pb-28">
+        <div className="pointer-events-none absolute -right-32 top-0 h-96 w-96 rounded-full bg-blue-600/15 blur-[130px]" />
 
-        <h1 className="max-w-4xl text-5xl font-bold leading-tight sm:text-7xl">
-          {t.title}
-        </h1>
+        <div className="relative mx-auto max-w-7xl">
+          <p className="text-xs font-bold tracking-[0.35em] text-blue-400">
+            MON SAVOIR-FAIRE
+          </p>
+          <h1 className="mt-7 max-w-4xl text-5xl font-black leading-tight sm:text-6xl lg:text-7xl">
+            Compétences
+            <span className="text-blue-500"> techniques.</span>
+          </h1>
+          <p className="mt-8 max-w-2xl text-lg leading-9 text-white/65">
+            Les technologies et outils que j’utilise et que je développe
+            dans mon parcours de développeur Front-End.
+          </p>
+        </div>
+      </section>
 
-        <p className="mt-8 max-w-3xl text-lg leading-9 text-gray-400">
-          {t.intro}
-        </p>
-
-        <div className="mt-20">
-          <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-            <h2 className="text-2xl font-bold">{t.levels}</h2>
-            <span className="text-xs tracking-widest text-cyan-400">
-              FRONT-END / DEVELOPMENT
-            </span>
+      <section className="px-6 py-24 sm:px-10 lg:px-16">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-12 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+            <div>
+              <p className="text-xs font-bold tracking-[0.3em] text-blue-400">
+                ENVIRONNEMENT TECHNIQUE
+              </p>
+              <h2 className="mt-4 text-3xl font-bold sm:text-4xl">
+                Technologies & outils
+              </h2>
+            </div>
+            <p className="max-w-md text-sm leading-7 text-white/50">
+              Un ensemble de technologies pour concevoir, développer et
+              structurer des applications numériques.
+            </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2">
-            {t.categories.map((category, index) => (
+          <div className="grid gap-5 lg:grid-cols-3">
+            {skillGroups.map((group) => (
               <article
-                key={category.title}
-                className="group rounded-3xl border border-white/10 bg-[#111a27] p-8 transition duration-300 hover:-translate-y-1 hover:border-cyan-400/40"
+                key={group.number}
+                className="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#080808] p-7 transition duration-300 hover:-translate-y-1 hover:border-blue-500/50"
               >
-                <div className="flex items-center justify-between">
-                  <span className="text-sm font-bold text-cyan-400">
-                    0{index + 1}
-                  </span>
-                  <span className="text-xs text-gray-600">
-                    {index === 0 ? "CORE" : "SPECIALIZATION"}
-                  </span>
-                </div>
+                <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-blue-600/10 blur-[65px] transition group-hover:bg-blue-600/20" />
 
-                <h2 className="mt-7 text-2xl font-bold">
-                  {category.title}
-                </h2>
-
-                <p className="mt-3 leading-7 text-gray-400">
-                  {category.description}
-                </p>
-
-                <div className="mt-8 flex flex-wrap gap-3">
-                  {category.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="rounded-full border border-white/10 bg-[#090d14] px-4 py-2 text-sm text-gray-300 transition hover:border-cyan-400/50 hover:text-cyan-400"
-                    >
-                      {skill}
+                <div className="relative">
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm font-bold tracking-widest text-blue-400">
+                      {group.number}
                     </span>
-                  ))}
+                    <span className="text-2xl text-white/20 transition group-hover:text-blue-400">
+                      ↗
+                    </span>
+                  </div>
+
+                  <h3 className="mt-9 text-xl font-bold">{group.title}</h3>
+                  <p className="mt-4 min-h-[84px] text-sm leading-7 text-white/55">
+                    {group.description}
+                  </p>
+
+                  <div className="mt-7 flex flex-wrap gap-2">
+                    {group.skills.map((skill) => (
+                      <span
+                        key={skill}
+                        className="rounded-lg border border-blue-500/20 bg-blue-500/[0.07] px-3 py-2 text-xs font-semibold text-blue-100 transition hover:border-blue-400/60 hover:bg-blue-500/15"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </article>
             ))}
           </div>
         </div>
+      </section>
 
-        <div className="mt-16 rounded-3xl border border-cyan-400/20 bg-[#111a27] p-8 md:p-12">
-          <span className="text-xs font-bold tracking-[0.3em] text-cyan-400">
-            CONTINUOUS GROWTH
-          </span>
+      <section className="border-y border-white/10 bg-[#050505] px-6 py-20 sm:px-10 lg:px-16">
+        <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-[1fr_1.2fr] md:items-center">
+          <div>
+            <p className="text-xs font-bold tracking-[0.3em] text-blue-400">
+              MA PHILOSOPHIE
+            </p>
+            <h2 className="mt-5 text-3xl font-bold leading-tight sm:text-4xl">
+              Apprendre.
+              <span className="block text-blue-400">Pratiquer.</span>
+              Progresser.
+            </h2>
+          </div>
 
-          <h2 className="mt-5 text-3xl font-bold">{t.note}</h2>
-
-          <p className="mt-5 max-w-3xl leading-8 text-gray-400">
-            {t.noteText}
+          <p className="text-base leading-8 text-white/65">
+            Le développement informatique évolue constamment. Je considère
+            chaque projet comme une occasion de mettre mes connaissances en
+            pratique, d'approfondir mes compétences et de découvrir de
+            nouvelles façons de construire des solutions utiles.
           </p>
         </div>
+      </section>
 
-        <div className="mt-16 flex flex-wrap items-center justify-between gap-6">
+      <section className="px-6 py-24 sm:px-10 lg:px-16">
+        <div className="mx-auto max-w-7xl rounded-2xl border border-blue-500/25 bg-gradient-to-br from-blue-950/50 via-[#080808] to-black p-8 sm:p-14">
+          <p className="text-xs font-bold tracking-[0.3em] text-blue-400">
+            METTRE LES COMPÉTENCES EN PRATIQUE
+          </p>
+          <h2 className="mt-5 max-w-3xl text-4xl font-bold leading-tight sm:text-5xl">
+            Découvrez mes projets
+            <span className="text-blue-400"> en développement.</span>
+          </h2>
+          <p className="mt-6 max-w-2xl leading-8 text-white/60">
+            Explorez les applications et réalisations qui illustrent mon
+            approche du développement.
+          </p>
           <Link
-            href="/"
-            className="text-sm text-gray-400 hover:text-cyan-400"
+            href="/projects"
+            className="mt-9 inline-flex rounded-lg bg-blue-600 px-7 py-4 text-sm font-bold text-white transition hover:-translate-y-1 hover:bg-blue-500"
           >
-            ← {t.back}
-          </Link>
-
-          <Link
-            href="/contact"
-            className="rounded-full bg-cyan-400 px-7 py-4 font-bold text-[#090d14] transition hover:bg-cyan-300"
-          >
-            {t.contact} ↗
+            Explorer mes projets ↗
           </Link>
         </div>
       </section>

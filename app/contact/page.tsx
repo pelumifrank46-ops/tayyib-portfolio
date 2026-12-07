@@ -1,206 +1,254 @@
 
 "use client";
 
-import Link from "next/link";
-import { useLanguage } from "../components/useLanguage";
+import { useState, type FormEvent } from "react";
+
+type FormStatus = "idle" | "loading" | "success" | "error";
 
 export default function ContactPage() {
-  const { language } = useLanguage();
+  const [status, setStatus] = useState<FormStatus>("idle");
+  const [errorMessage, setErrorMessage] = useState("");
 
-  const content = {
-    FR: {
-      label: "CONTACT",
-      title: "Construisons quelque chose ensemble.",
-      intro:
-        "Vous avez un projet, une opportunité ou souhaitez simplement échanger ? Je serais ravi de discuter avec vous.",
-      email: "Adresse e-mail",
-      phone: "Téléphone",
-      location: "Localisation",
-      formTitle: "Envoyez-moi un message",
-      name: "Votre nom",
-      namePlaceholder: "Entrez votre nom",
-      emailPlaceholder: "Entrez votre adresse e-mail",
-      subject: "Sujet",
-      subjectPlaceholder: "Objet de votre message",
-      message: "Votre message",
-      messagePlaceholder: "Parlez-moi de votre projet...",
-      send: "Envoyer par e-mail",
-      back: "Retour à l'accueil",
-      availability: "Ouvert aux opportunités professionnelles",
-    },
-    EN: {
-      label: "CONTACT",
-      title: "Let's build something together.",
-      intro:
-        "Have a project, an opportunity or simply want to connect? I would be happy to hear from you.",
-      email: "Email address",
-      phone: "Phone",
-      location: "Location",
-      formTitle: "Send me a message",
-      name: "Your name",
-      namePlaceholder: "Enter your name",
-      emailPlaceholder: "Enter your email address",
-      subject: "Subject",
-      subjectPlaceholder: "Subject of your message",
-      message: "Your message",
-      messagePlaceholder: "Tell me about your project...",
-      send: "Send by email",
-      back: "Back to home",
-      availability: "Open to professional opportunities",
-    },
-  };
-
-  const t = content[language];
-
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setStatus("loading");
+    setErrorMessage("");
 
-    const formData = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const formData = new FormData(form);
 
-    const name = String(formData.get("name") || "");
-    const email = String(formData.get("email") || "");
-    const subject = String(formData.get("subject") || "");
-    const message = String(formData.get("message") || "");
+    const payload = {
+      name: String(formData.get("name") || ""),
+      email: String(formData.get("email") || ""),
+      subject: String(formData.get("subject") || ""),
+      message: String(formData.get("message") || ""),
+      website: String(formData.get("website") || ""),
+    };
 
-    const body = [
-      `Name: ${name}`,
-      `Email: ${email}`,
-      "",
-      message,
-    ].join("\n");
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
 
-    const mailto = `mailto:basbunartayyib@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const result = await response.json();
 
-    window.location.href = mailto;
+      if (!response.ok) {
+        throw new Error(
+          result.error || "Une erreur est survenue. Veuillez réessayer."
+        );
+      }
+
+      form.reset();
+      setStatus("success");
+    } catch (error) {
+      setStatus("error");
+      setErrorMessage(
+        error instanceof Error
+          ? error.message
+          : "Impossible d'envoyer votre message pour le moment."
+      );
+    }
   }
 
   return (
-    <main className="min-h-screen bg-[#090d14] text-white">
-      <section className="mx-auto max-w-7xl px-6 py-24 lg:py-32">
-        <p className="mb-7 text-xs font-bold tracking-[0.35em] text-cyan-400">
-          {t.label}
-        </p>
+    <main className="min-h-screen bg-black px-5 pb-24 pt-28 text-white sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-7xl">
+        <section className="mb-16 max-w-3xl">
+          <p className="mb-5 flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.25em] text-blue-400">
+            <span className="h-px w-9 bg-blue-500" />
+            Restons en contact
+          </p>
 
-        <h1 className="max-w-4xl text-5xl font-bold leading-tight sm:text-7xl">
-          {t.title}
-        </h1>
+          <h1 className="text-5xl font-bold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl">
+            Construisons quelque chose
+            <span className="block text-blue-400">ensemble.</span>
+          </h1>
 
-        <p className="mt-8 max-w-3xl text-lg leading-9 text-gray-400">
-          {t.intro}
-        </p>
+          <p className="mt-7 max-w-2xl text-base leading-8 text-white/75 sm:text-lg">
+            Vous avez un projet, une opportunité ou simplement envie
+            d'échanger autour du développement web ? Je serai ravi de
+            découvrir votre idée et d'en discuter avec vous.
+          </p>
+        </section>
 
-        <div className="mt-20 grid gap-16 lg:grid-cols-[0.8fr_1.2fr]">
-          <div>
-            <h2 className="text-2xl font-bold">{t.availability}</h2>
-
-            <div className="mt-10 space-y-9">
-              <div>
-                <p className="text-xs font-bold tracking-widest text-cyan-400">
-                  {t.email}
-                </p>
-                <a
-                  href="mailto:basbunartayyib@gmail.com"
-                  className="mt-3 block break-all text-lg text-gray-300 hover:text-cyan-400"
-                >
-                  basbunartayyib@gmail.com
-                </a>
-              </div>
-
-              <div>
-                <p className="text-xs font-bold tracking-widest text-cyan-400">
-                  {t.phone}
-                </p>
-                <a
-                  href="tel:+33783072540"
-                  className="mt-3 block text-lg text-gray-300 hover:text-cyan-400"
-                >
-                  +33 7 83 07 25 40
-                </a>
-              </div>
-
-              <div>
-                <p className="text-xs font-bold tracking-widest text-cyan-400">
-                  {t.location}
-                </p>
-                <p className="mt-3 text-lg text-gray-300">
-                  Paris, France
-                </p>
-              </div>
+        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+          <aside className="space-y-8">
+            <div>
+              <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-white/50">
+                Coordonnées
+              </p>
+              <h2 className="text-2xl font-semibold">
+                Parlons de votre projet.
+              </h2>
             </div>
-          </div>
 
-          <div className="rounded-3xl border border-white/10 bg-[#111a27] p-8 md:p-10">
-            <h2 className="text-2xl font-bold">{t.formTitle}</h2>
+            <a
+              href="mailto:basbunartayyib@gmail.com"
+              className="group block border-b border-white/15 pb-6 transition hover:border-blue-500"
+            >
+              <span className="mb-2 block text-sm text-white/50">E-mail</span>
+              <span className="break-all text-lg font-medium text-white transition group-hover:text-blue-400 sm:text-xl">
+                basbunartayyib@gmail.com
+              </span>
+            </a>
 
-            <form onSubmit={handleSubmit} className="mt-9 space-y-6">
-              <div>
-                <label className="mb-3 block text-sm text-gray-300">
-                  {t.name}
+            <a
+              href="tel:+33783072540"
+              className="group block border-b border-white/15 pb-6 transition hover:border-blue-500"
+            >
+              <span className="mb-2 block text-sm text-white/50">Téléphone</span>
+              <span className="text-lg font-medium text-white transition group-hover:text-blue-400 sm:text-xl">
+                +33 7 83 07 25 40
+              </span>
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/tayyib-basbunar/"
+              target="_blank"
+              rel="noreferrer"
+              className="group block border-b border-white/15 pb-6 transition hover:border-blue-500"
+            >
+              <span className="mb-2 block text-sm text-white/50">LinkedIn</span>
+              <span className="text-lg font-medium text-white transition group-hover:text-blue-400 sm:text-xl">
+                Retrouvons-nous sur LinkedIn ↗
+              </span>
+            </a>
+
+            <div className="rounded-2xl border border-blue-500/30 bg-blue-500/[0.07] p-6">
+              <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl border border-blue-400/40 bg-blue-500/10 text-xl font-bold text-blue-400">
+                CB
+              </div>
+              <p className="text-lg font-semibold">Tayyib BASBUNAR</p>
+              <p className="mt-1 text-sm text-white/60">
+                Développeur Front-End Junior
+              </p>
+              <p className="mt-4 text-sm text-white/70">Paris, France</p>
+            </div>
+          </aside>
+
+          <section className="rounded-3xl border border-white/10 bg-[#080808] p-6 shadow-[0_0_70px_rgba(23,107,255,0.08)] sm:p-9">
+            <div className="mb-8">
+              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-blue-400">
+                Formulaire de contact
+              </p>
+              <h2 className="mt-3 text-2xl font-semibold sm:text-3xl">
+                Envoyez-moi un message
+              </h2>
+              <p className="mt-3 text-sm leading-6 text-white/60">
+                Décrivez brièvement votre demande. Je vous répondrai dès que
+                possible.
+              </p>
+            </div>
+
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <div className="grid gap-6 sm:grid-cols-2">
+                <label className="block">
+                  <span className="mb-2 block text-sm font-medium text-white/80">
+                    Votre nom
+                  </span>
+                  <input
+                    required
+                    minLength={2}
+                    maxLength={80}
+                    name="name"
+                    autoComplete="name"
+                    placeholder="Votre nom"
+                    className="w-full rounded-xl border border-white/15 bg-black px-4 py-4 text-white outline-none transition placeholder:text-white/30 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                  />
                 </label>
-                <input
-                  required
-                  name="name"
-                  type="text"
-                  placeholder={t.namePlaceholder}
-                  className="w-full rounded-xl border border-white/10 bg-[#090d14] px-5 py-4 text-white outline-none transition focus:border-cyan-400"
-                />
+
+                <label className="block">
+                  <span className="mb-2 block text-sm font-medium text-white/80">
+                    Votre adresse e-mail
+                  </span>
+                  <input
+                    required
+                    type="email"
+                    maxLength={254}
+                    name="email"
+                    autoComplete="email"
+                    placeholder="vous@exemple.com"
+                    className="w-full rounded-xl border border-white/15 bg-black px-4 py-4 text-white outline-none transition placeholder:text-white/30 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                  />
+                </label>
               </div>
 
-              <div>
-                <label className="mb-3 block text-sm text-gray-300">
-                  {t.email}
-                </label>
+              <label className="block">
+                <span className="mb-2 block text-sm font-medium text-white/80">
+                  Sujet
+                </span>
                 <input
                   required
-                  name="email"
-                  type="email"
-                  placeholder={t.emailPlaceholder}
-                  className="w-full rounded-xl border border-white/10 bg-[#090d14] px-5 py-4 text-white outline-none transition focus:border-cyan-400"
-                />
-              </div>
-
-              <div>
-                <label className="mb-3 block text-sm text-gray-300">
-                  {t.subject}
-                </label>
-                <input
-                  required
+                  minLength={3}
+                  maxLength={120}
                   name="subject"
-                  type="text"
-                  placeholder={t.subjectPlaceholder}
-                  className="w-full rounded-xl border border-white/10 bg-[#090d14] px-5 py-4 text-white outline-none transition focus:border-cyan-400"
+                  placeholder="Objet de votre message"
+                  className="w-full rounded-xl border border-white/15 bg-black px-4 py-4 text-white outline-none transition placeholder:text-white/30 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                 />
-              </div>
+              </label>
 
-              <div>
-                <label className="mb-3 block text-sm text-gray-300">
-                  {t.message}
-                </label>
+              <label className="block">
+                <span className="mb-2 block text-sm font-medium text-white/80">
+                  Votre message
+                </span>
                 <textarea
                   required
+                  minLength={10}
+                  maxLength={5000}
+                  rows={6}
                   name="message"
-                  rows={5}
-                  placeholder={t.messagePlaceholder}
-                  className="w-full resize-y rounded-xl border border-white/10 bg-[#090d14] px-5 py-4 text-white outline-none transition focus:border-cyan-400"
+                  placeholder="Parlez-moi de votre projet ou de votre demande..."
+                  className="w-full resize-y rounded-xl border border-white/15 bg-black px-4 py-4 text-white outline-none transition placeholder:text-white/30 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                 />
+              </label>
+
+              <div
+                className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden"
+                aria-hidden="true"
+              >
+                <label>
+                  Ne remplissez pas ce champ
+                  <input
+                    name="website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                  />
+                </label>
               </div>
+
+              {status === "success" && (
+                <p
+                  role="status"
+                  className="rounded-xl border border-green-500/30 bg-green-500/10 p-4 text-sm text-green-300"
+                >
+                  Votre message a bien été envoyé. Merci pour votre
+                  prise de contact !
+                </p>
+              )}
+
+              {status === "error" && (
+                <p
+                  role="alert"
+                  className="rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-300"
+                >
+                  {errorMessage}
+                </p>
+              )}
 
               <button
                 type="submit"
-                className="w-full rounded-full bg-cyan-400 px-7 py-4 font-bold text-[#090d14] transition hover:bg-cyan-300"
+                disabled={status === "loading"}
+                className="flex w-full items-center justify-center gap-3 rounded-xl bg-blue-600 px-6 py-4 font-semibold text-white shadow-[0_0_30px_rgba(23,107,255,0.25)] transition hover:bg-blue-500 hover:shadow-[0_0_40px_rgba(23,107,255,0.4)] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
               >
-                {t.send} ↗
+                {status === "loading" ? "Envoi en cours..." : "Envoyer le message"}
+                {status !== "loading" && <span aria-hidden="true">↗</span>}
               </button>
             </form>
-          </div>
+          </section>
         </div>
-
-        <div className="mt-16">
-          <Link href="/" className="text-sm text-gray-400 hover:text-cyan-400">
-            ← {t.back}
-          </Link>
-        </div>
-      </section>
+      </div>
     </main>
   );
 }

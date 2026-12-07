@@ -1,168 +1,141 @@
 
-"use client";
-
 import Link from "next/link";
-import { useLanguage } from "../components/useLanguage";
+
+const applications = [
+  {
+    number: "01",
+    type: "APPLICATION WEB",
+    title: "Tableau de bord",
+    description:
+      "Une interface dédiée à la visualisation et à l'organisation des informations dans un espace de travail structuré.",
+    features: ["Présentation des données", "Interface organisée", "Navigation claire"],
+    href: "/projects/dashboard",
+  },
+  {
+    number: "02",
+    type: "COMMERCE ÉLECTRONIQUE",
+    title: "Application e-commerce",
+    description:
+      "Un projet autour de l'expérience d'achat en ligne, de la présentation des produits et de la navigation utilisateur.",
+    features: ["Catalogue de produits", "Présentation des articles", "Expérience utilisateur"],
+    href: "/projects/ecommerce",
+  },
+  {
+    number: "03",
+    type: "OUTIL DE PRODUCTIVITÉ",
+    title: "Gestionnaire de tâches",
+    description:
+      "Une application conçue autour de l'organisation des activités et du suivi des tâches quotidiennes.",
+    features: ["Organisation des tâches", "Suivi des activités", "Interface fonctionnelle"],
+    href: "/projects/task-manager",
+  },
+];
 
 export default function ApplicationsPage() {
-  const { language } = useLanguage();
-
-  const content = {
-    FR: {
-      label: "APPLICATIONS",
-      title: "Créer des applications utiles et intuitives.",
-      intro:
-        "Je m'intéresse au développement d'applications modernes qui associent fonctionnalité, simplicité et expérience utilisateur.",
-      categories: [
-        {
-          number: "01",
-          title: "Applications Web",
-          description:
-            "Des applications web interactives, accessibles et adaptées aux différents écrans.",
-          technologies: ["React.js", "Next.js", "TypeScript", "Tailwind CSS"],
-        },
-        {
-          number: "02",
-          title: "Applications Mobiles",
-          description:
-            "Explorer la création d'expériences mobiles modernes avec une approche centrée sur l'utilisateur.",
-          technologies: ["React Native", "JavaScript"],
-        },
-        {
-          number: "03",
-          title: "Interfaces Interactives",
-          description:
-            "Concevoir des interfaces dynamiques avec des composants réutilisables et une navigation intuitive.",
-          technologies: ["React.js", "CSS", "JavaScript"],
-        },
-      ],
-      approach: "Mon approche du développement",
-      approachText:
-        "Je privilégie une architecture claire, des composants réutilisables, un code maintenable et une expérience cohérente sur tous les appareils.",
-      back: "Retour à l'accueil",
-      contact: "Me contacter",
-    },
-    EN: {
-      label: "APPLICATIONS",
-      title: "Building useful and intuitive applications.",
-      intro:
-        "I'm interested in developing modern applications that combine functionality, simplicity and user experience.",
-      categories: [
-        {
-          number: "01",
-          title: "Web Applications",
-          description:
-            "Interactive and accessible web applications designed for different screen sizes.",
-          technologies: ["React.js", "Next.js", "TypeScript", "Tailwind CSS"],
-        },
-        {
-          number: "02",
-          title: "Mobile Applications",
-          description:
-            "Exploring modern mobile experiences through a user-focused development approach.",
-          technologies: ["React Native", "JavaScript"],
-        },
-        {
-          number: "03",
-          title: "Interactive Interfaces",
-          description:
-            "Creating dynamic interfaces with reusable components and intuitive navigation.",
-          technologies: ["React.js", "CSS", "JavaScript"],
-        },
-      ],
-      approach: "My development approach",
-      approachText:
-        "I focus on clear architecture, reusable components, maintainable code and a consistent experience across devices.",
-      back: "Back to home",
-      contact: "Contact me",
-    },
-  };
-
-  const t = content[language];
-
   return (
-    <main className="min-h-screen bg-[#090d14] text-white">
-      <section className="mx-auto max-w-7xl px-6 py-24 lg:py-32">
-        <p className="mb-7 text-xs font-bold tracking-[0.35em] text-cyan-400">
-          {t.label}
-        </p>
+    <main className="min-h-screen overflow-hidden bg-black text-white">
+      <section className="relative border-b border-white/10 px-6 pb-20 pt-28 sm:px-10 lg:px-16 lg:pb-28">
+        <div className="pointer-events-none absolute -right-32 top-0 h-96 w-96 rounded-full bg-blue-600/15 blur-[130px]" />
 
-        <h1 className="max-w-5xl text-5xl font-bold leading-tight sm:text-7xl">
-          {t.title}
-        </h1>
+        <div className="relative mx-auto max-w-7xl">
+          <p className="text-xs font-bold tracking-[0.35em] text-blue-400">
+            MES APPLICATIONS
+          </p>
+          <h1 className="mt-7 max-w-4xl text-5xl font-black leading-tight sm:text-6xl lg:text-7xl">
+            Des solutions pensées
+            <span className="block text-blue-500">pour le numérique.</span>
+          </h1>
+          <p className="mt-8 max-w-2xl text-lg leading-9 text-white/65">
+            Découvrez les applications présentées dans mon portfolio :
+            des projets qui explorent différentes facettes du développement
+            web et de la conception d'interfaces.
+          </p>
+        </div>
+      </section>
 
-        <p className="mt-8 max-w-3xl text-lg leading-9 text-gray-400">
-          {t.intro}
-        </p>
+      <section className="px-6 py-24 sm:px-10 lg:px-16">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-12">
+            <p className="text-xs font-bold tracking-[0.3em] text-blue-400">
+              EXPLORER
+            </p>
+            <h2 className="mt-4 text-3xl font-bold sm:text-4xl">
+              Applications présentées
+            </h2>
+          </div>
 
-        <div className="mt-20 grid gap-6 lg:grid-cols-3">
-          {t.categories.map((category) => (
-            <article
-              key={category.number}
-              className="group rounded-3xl border border-white/10 bg-[#111a27] p-8 transition duration-300 hover:-translate-y-2 hover:border-cyan-400/40"
+          <div className="space-y-5">
+            {applications.map((application) => (
+              <article
+                key={application.number}
+                className="group grid gap-7 rounded-2xl border border-white/10 bg-[#080808] p-7 transition duration-300 hover:border-blue-500/50 sm:p-9 lg:grid-cols-[100px_1fr_auto] lg:items-center"
+              >
+                <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-blue-500/30 bg-blue-500/10 text-xl font-black text-blue-400">
+                  {application.number}
+                </div>
+
+                <div>
+                  <p className="text-xs font-bold tracking-[0.22em] text-blue-400">
+                    {application.type}
+                  </p>
+                  <h3 className="mt-3 text-2xl font-bold">
+                    {application.title}
+                  </h3>
+                  <p className="mt-4 max-w-2xl leading-7 text-white/60">
+                    {application.description}
+                  </p>
+
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {application.features.map((feature) => (
+                      <span
+                        key={feature}
+                        className="rounded-md border border-white/10 bg-white/[0.04] px-3 py-2 text-xs text-white/60"
+                      >
+                        {feature}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <Link
+                  href={application.href}
+                  className="inline-flex items-center gap-3 text-sm font-bold text-white transition group-hover:gap-5 group-hover:text-blue-300 lg:justify-self-end"
+                >
+                  Voir l'application
+                  <span className="text-blue-400">↗</span>
+                </Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-white/10 bg-[#050505] px-6 py-24 sm:px-10 lg:px-16">
+        <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-2 md:items-center">
+          <div>
+            <p className="text-xs font-bold tracking-[0.3em] text-blue-400">
+              DÉVELOPPEMENT & CRÉATIVITÉ
+            </p>
+            <h2 className="mt-5 text-4xl font-bold leading-tight sm:text-5xl">
+              Chaque application commence par
+              <span className="text-blue-400"> une idée.</span>
+            </h2>
+          </div>
+
+          <div>
+            <p className="leading-8 text-white/60">
+              Mon approche consiste à comprendre le besoin, structurer
+              l'interface et développer une expérience numérique claire.
+              Chaque réalisation est aussi une occasion de renforcer mes
+              compétences techniques.
+            </p>
+            <Link
+              href="/contact"
+              className="mt-8 inline-flex rounded-lg bg-blue-600 px-7 py-4 text-sm font-bold text-white transition hover:-translate-y-1 hover:bg-blue-500"
             >
-              <span className="text-3xl font-bold text-cyan-400">
-                {category.number}
-              </span>
-
-              <div className="my-9 flex h-16 w-16 items-center justify-center rounded-2xl border border-cyan-400/20 bg-cyan-400/10 text-2xl text-cyan-400">
-                {category.number === "01"
-                  ? "</>"
-                  : category.number === "02"
-                    ? "▣"
-                    : "✳"}
-              </div>
-
-              <h2 className="text-2xl font-bold">
-                {category.title}
-              </h2>
-
-              <p className="mt-5 min-h-24 leading-8 text-gray-400">
-                {category.description}
-              </p>
-
-              <div className="mt-7 flex flex-wrap gap-2">
-                {category.technologies.map((technology) => (
-                  <span
-                    key={technology}
-                    className="rounded-full border border-white/10 bg-[#090d14] px-3 py-2 text-xs text-gray-300"
-                  >
-                    {technology}
-                  </span>
-                ))}
-              </div>
-            </article>
-          ))}
-        </div>
-
-        <div className="mt-20 rounded-3xl border border-cyan-400/20 bg-[#111a27] p-8 md:p-12">
-          <p className="text-xs font-bold tracking-[0.3em] text-cyan-400">
-            DEVELOPMENT PHILOSOPHY
-          </p>
-
-          <h2 className="mt-6 text-3xl font-bold">
-            {t.approach}
-          </h2>
-
-          <p className="mt-5 max-w-3xl leading-8 text-gray-400">
-            {t.approachText}
-          </p>
-        </div>
-
-        <div className="mt-16 flex flex-wrap items-center justify-between gap-6">
-          <Link
-            href="/"
-            className="text-sm text-gray-400 transition hover:text-cyan-400"
-          >
-            ← {t.back}
-          </Link>
-
-          <Link
-            href="/contact"
-            className="rounded-full bg-cyan-400 px-7 py-4 font-bold text-[#090d14] transition hover:bg-cyan-300"
-          >
-            {t.contact} ↗
-          </Link>
+              Discuter d'un projet ↗
+            </Link>
+          </div>
         </div>
       </section>
     </main>

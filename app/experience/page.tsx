@@ -1,164 +1,138 @@
 
-"use client";
-
 import Link from "next/link";
-import { useLanguage } from "../components/useLanguage";
+
+const stages = [
+  {
+    number: "01",
+    title: "Découverte du développement",
+    description:
+      "Développer un intérêt pour la création numérique, comprendre les fondamentaux du développement web et découvrir les technologies du Front-End.",
+    tag: "FONDAMENTAUX",
+  },
+  {
+    number: "02",
+    title: "Développement des compétences",
+    description:
+      "Approfondir les connaissances dans l'écosystème JavaScript et explorer des technologies comme React, Next.js, TypeScript et React Native.",
+    tag: "APPRENTISSAGE TECHNIQUE",
+  },
+  {
+    number: "03",
+    title: "Mise en pratique",
+    description:
+      "Mettre les connaissances en application à travers des projets web, travailler sur les interfaces et progresser dans la structuration du code.",
+    tag: "PROJETS PRATIQUES",
+  },
+  {
+    number: "04",
+    title: "Évolution professionnelle",
+    description:
+      "Continuer à apprendre, renforcer les compétences techniques et rejoindre une équipe pour contribuer à des projets concrets.",
+    tag: "OBJECTIF",
+  },
+];
 
 export default function ExperiencePage() {
-  const { language } = useLanguage();
-
-  const content = {
-    FR: {
-      label: "MON PARCOURS",
-      title: "Un parcours guidé par la curiosité et l'évolution.",
-      intro:
-        "Chaque étape de mon apprentissage contribue à construire mon identité de développeur et à renforcer mes compétences techniques.",
-      journey: "Mon parcours",
-      education: "Formation & apprentissage",
-      educationText:
-        "Développement continu de mes compétences en développement web à travers l'apprentissage des technologies modernes, la pratique et la réalisation de projets.",
-      current: "Développement de mes compétences",
-      currentText:
-        "Approfondissement de mes connaissances en HTML, CSS, JavaScript, TypeScript, React.js et Next.js, avec un intérêt particulier pour les interfaces modernes et responsives.",
-      objective: "Mon prochain objectif",
-      objectiveText:
-        "Rejoindre une équipe de développement en tant que développeur Front-End Junior, contribuer à des projets concrets et continuer à progresser dans un environnement professionnel.",
-      qualities: "Mes atouts professionnels",
-      qualitiesList: [
-        "Curiosité et apprentissage continu",
-        "Adaptabilité face aux nouvelles technologies",
-        "Organisation et rigueur",
-        "Esprit d'équipe et communication",
-      ],
-      note: "Construire aujourd'hui, progresser demain.",
-      back: "Retour à l'accueil",
-      contact: "Me contacter",
-    },
-    EN: {
-      label: "MY JOURNEY",
-      title: "A journey driven by curiosity and growth.",
-      intro:
-        "Every stage of my learning journey helps shape my identity as a developer and strengthen my technical skills.",
-      journey: "My journey",
-      education: "Education & Learning",
-      educationText:
-        "Continuously developing my web development skills through learning modern technologies, hands-on practice and building projects.",
-      current: "Developing my technical skills",
-      currentText:
-        "Strengthening my knowledge of HTML, CSS, JavaScript, TypeScript, React.js and Next.js, with a particular interest in modern and responsive interfaces.",
-      objective: "My next objective",
-      objectiveText:
-        "Join a development team as a Junior Front-End Developer, contribute to real projects and continue growing in a professional environment.",
-      qualities: "My professional strengths",
-      qualitiesList: [
-        "Curiosity and continuous learning",
-        "Adaptability to new technologies",
-        "Organization and attention to detail",
-        "Teamwork and communication",
-      ],
-      note: "Build today, grow tomorrow.",
-      back: "Back to home",
-      contact: "Contact me",
-    },
-  };
-
-  const t = content[language];
-
-  const experiences = [
-    {
-      title: t.education,
-      description: t.educationText,
-      number: "01",
-    },
-    {
-      title: t.current,
-      description: t.currentText,
-      number: "02",
-    },
-    {
-      title: t.objective,
-      description: t.objectiveText,
-      number: "03",
-    },
-  ];
-
   return (
-    <main className="min-h-screen bg-[#090d14] text-white">
-      <section className="mx-auto max-w-7xl px-6 py-24 lg:py-32">
-        <p className="mb-7 text-xs font-bold tracking-[0.35em] text-cyan-400">
-          {t.label}
-        </p>
+    <main className="min-h-screen overflow-hidden bg-black text-white">
+      <section className="relative border-b border-white/10 px-6 pb-20 pt-28 sm:px-10 lg:px-16 lg:pb-28">
+        <div className="pointer-events-none absolute -right-32 top-0 h-96 w-96 rounded-full bg-blue-600/15 blur-[130px]" />
+        <div className="relative mx-auto max-w-7xl">
+          <p className="text-xs font-bold tracking-[0.35em] text-blue-400">
+            MON PARCOURS
+          </p>
+          <h1 className="mt-7 max-w-4xl text-5xl font-black leading-tight sm:text-6xl lg:text-7xl">
+            Apprendre, construire
+            <span className="block text-blue-500">et progresser.</span>
+          </h1>
+          <p className="mt-8 max-w-2xl text-lg leading-9 text-white/65">
+            Mon parcours dans le développement Front-End s'inscrit dans une
+            démarche d'apprentissage continu, de pratique et d'amélioration.
+          </p>
+        </div>
+      </section>
 
-        <h1 className="max-w-5xl text-5xl font-bold leading-tight sm:text-7xl">
-          {t.title}
-        </h1>
+      <section className="px-6 py-24 sm:px-10 lg:px-16">
+        <div className="mx-auto max-w-5xl">
+          <div className="mb-14">
+            <p className="text-xs font-bold tracking-[0.3em] text-blue-400">
+              MON ÉVOLUTION
+            </p>
+            <h2 className="mt-4 text-3xl font-bold sm:text-4xl">
+              Un parcours en construction
+            </h2>
+            <p className="mt-5 max-w-2xl leading-8 text-white/55">
+              Les étapes qui décrivent mon orientation et ma progression
+              dans le développement web.
+            </p>
+          </div>
 
-        <p className="mt-8 max-w-3xl text-lg leading-9 text-gray-400">
-          {t.intro}
-        </p>
-
-        <div className="mt-20">
-          <h2 className="mb-12 text-3xl font-bold">{t.journey}</h2>
-
-          <div className="space-y-6">
-            {experiences.map((item) => (
+          <div className="relative space-y-6 before:absolute before:bottom-10 before:left-[27px] before:top-10 before:w-px before:bg-blue-500/30 sm:before:left-[35px]">
+            {stages.map((stage) => (
               <article
-                key={item.number}
-                className="grid gap-6 rounded-3xl border border-white/10 bg-[#111a27] p-8 transition hover:border-cyan-400/40 md:grid-cols-[90px_1fr]"
+                key={stage.number}
+                className="relative grid grid-cols-[56px_1fr] gap-5 sm:grid-cols-[72px_1fr] sm:gap-7"
               >
-                <span className="text-3xl font-bold text-cyan-400">
-                  {item.number}
-                </span>
+                <div className="relative z-10 flex h-14 w-14 items-center justify-center rounded-xl border border-blue-500/40 bg-[#080d18] text-sm font-black text-blue-400 shadow-[0_0_25px_rgba(37,99,235,0.12)] sm:h-[72px] sm:w-[72px]">
+                  {stage.number}
+                </div>
 
-                <div>
-                  <h3 className="text-2xl font-bold">{item.title}</h3>
-
-                  <p className="mt-5 max-w-3xl leading-8 text-gray-400">
-                    {item.description}
+                <div className="rounded-2xl border border-white/10 bg-[#080808] p-6 transition hover:border-blue-500/40 sm:p-8">
+                  <p className="text-[10px] font-bold tracking-[0.25em] text-blue-400">
+                    {stage.tag}
+                  </p>
+                  <h3 className="mt-3 text-xl font-bold sm:text-2xl">
+                    {stage.title}
+                  </h3>
+                  <p className="mt-4 leading-7 text-white/60">
+                    {stage.description}
                   </p>
                 </div>
               </article>
             ))}
           </div>
         </div>
+      </section>
 
-        <div className="mt-20">
-          <h2 className="text-3xl font-bold">{t.qualities}</h2>
-
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            {t.qualitiesList.map((quality, index) => (
-              <div
-                key={quality}
-                className="flex items-center gap-4 rounded-2xl border border-white/10 bg-[#111a27] p-6"
-              >
-                <span className="font-bold text-cyan-400">
-                  0{index + 1}
-                </span>
-
-                <p className="text-gray-300">{quality}</p>
-              </div>
-            ))}
+      <section className="border-y border-white/10 bg-[#050505] px-6 py-20 sm:px-10 lg:px-16">
+        <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-2 md:items-center">
+          <div>
+            <p className="text-xs font-bold tracking-[0.3em] text-blue-400">
+              MA DÉMARCHE
+            </p>
+            <h2 className="mt-5 text-3xl font-bold leading-tight sm:text-4xl">
+              Progresser par la pratique.
+            </h2>
           </div>
+          <p className="leading-8 text-white/60">
+            Je souhaite continuer à développer mes compétences à travers
+            des réalisations concrètes, des échanges techniques et une
+            collaboration avec des professionnels du développement.
+          </p>
         </div>
+      </section>
 
-        <div className="mt-20 rounded-3xl border border-cyan-400/20 bg-[#111a27] p-10">
-          <h2 className="text-3xl font-bold">{t.note}</h2>
-        </div>
-
-        <div className="mt-16 flex flex-wrap items-center justify-between gap-6">
-          <Link
-            href="/"
-            className="text-sm text-gray-400 hover:text-cyan-400"
-          >
-            ← {t.back}
-          </Link>
-
-          <Link
-            href="/contact"
-            className="rounded-full bg-cyan-400 px-7 py-4 font-bold text-[#090d14] transition hover:bg-cyan-300"
-          >
-            {t.contact} ↗
-          </Link>
+      <section className="px-6 py-24 sm:px-10 lg:px-16">
+        <div className="mx-auto max-w-7xl rounded-2xl border border-blue-500/25 bg-gradient-to-br from-blue-950/50 via-[#080808] to-black p-8 sm:p-14">
+          <p className="text-xs font-bold tracking-[0.3em] text-blue-400">
+            POUR LA SUITE
+          </p>
+          <h2 className="mt-5 max-w-3xl text-4xl font-bold leading-tight sm:text-5xl">
+            Prêt à relever de
+            <span className="text-blue-400"> nouveaux défis.</span>
+          </h2>
+          <p className="mt-6 max-w-2xl leading-8 text-white/60">
+            Découvrez mes compétences et mes réalisations, ou contactez-moi
+            pour échanger autour d'une opportunité.
+          </p>
+          <div className="mt-9 flex flex-wrap gap-4">
+            <Link href="/projects" className="rounded-lg bg-blue-600 px-7 py-4 text-sm font-bold text-white transition hover:bg-blue-500">
+              Voir mes projets ↗
+            </Link>
+            <Link href="/contact" className="rounded-lg border border-white/20 px-7 py-4 text-sm font-bold text-white transition hover:border-blue-400">
+              Me contacter
+            </Link>
+          </div>
         </div>
       </section>
     </main>

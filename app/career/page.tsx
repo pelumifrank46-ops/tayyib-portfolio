@@ -1,192 +1,156 @@
 
-"use client";
-
 import Link from "next/link";
-import { useState } from "react";
+
+const objectives = [
+  {
+    number: "01",
+    title: "Contribuer à des projets concrets",
+    description:
+      "Participer au développement d'applications et d'interfaces utiles, en mettant mes compétences techniques en pratique.",
+  },
+  {
+    number: "02",
+    title: "Apprendre auprès d'une équipe",
+    description:
+      "Évoluer dans un environnement collaboratif, partager les connaissances et progresser grâce aux échanges techniques.",
+  },
+  {
+    number: "03",
+    title: "Développer mon expertise",
+    description:
+      "Approfondir mes connaissances en JavaScript, TypeScript, React, Next.js et dans l'écosystème du développement web.",
+  },
+];
 
 export default function CareerPage() {
-  const [language, setLanguage] = useState<"FR" | "EN">("FR");
-
-  const content = {
-    FR: {
-      home: "Accueil",
-      about: "À propos",
-      skills: "Compétences",
-      projects: "Projets",
-      contact: "Contact",
-      eyebrow: "PARCOURS PROFESSIONNEL",
-      title: "Mon parcours",
-      intro:
-        "Mon parcours dans le développement web et mobile repose sur l'apprentissage continu, la pratique et la volonté de progresser.",
-      journey: "Formation & évolution",
-      stage: "Formation en développement web et mobile",
-      education:
-        "Un parcours de formation orienté vers l'acquisition de compétences en développement web et mobile, avec un intérêt particulier pour les technologies modernes du Front-End.",
-      current: "Objectif professionnel",
-      currentText:
-        "Je souhaite intégrer une équipe en tant que développeur Front-End Junior afin de contribuer à des projets concrets, renforcer mes compétences et apprendre auprès de professionnels expérimentés.",
-      values: "Mes engagements",
-      value1: "Apprentissage continu",
-      value1Text: "Développer mes compétences et rester à jour avec les nouvelles technologies.",
-      value2: "Code de qualité",
-      value2Text: "Privilégier un code clair, organisé et facile à maintenir.",
-      value3: "Esprit d'équipe",
-      value3Text: "Collaborer, partager les idées et progresser collectivement.",
-      opportunity: "Une opportunité à construire ensemble ?",
-      opportunityText:
-        "Je suis ouvert aux opportunités de développeur Front-End Junior.",
-      button: "Me contacter",
-      note: "Les informations détaillées sur les dates et expériences seront ajoutées après confirmation.",
-    },
-    EN: {
-      home: "Home",
-      about: "About",
-      skills: "Skills",
-      projects: "Projects",
-      contact: "Contact",
-      eyebrow: "PROFESSIONAL JOURNEY",
-      title: "My journey",
-      intro:
-        "My journey in web and mobile development is built on continuous learning, practical experience, and a desire to grow.",
-      journey: "Education & development",
-      stage: "Web and mobile development training",
-      education:
-        "A training journey focused on developing web and mobile skills, with a particular interest in modern Front-End technologies.",
-      current: "Career objective",
-      currentText:
-        "I am looking to join a team as a Junior Front-End Developer, contribute to practical projects, strengthen my skills, and learn from experienced professionals.",
-      values: "My commitments",
-      value1: "Continuous learning",
-      value1Text: "Develop my skills and keep up with emerging technologies.",
-      value2: "Quality code",
-      value2Text: "Focus on clean, organized, and maintainable code.",
-      value3: "Teamwork",
-      value3Text: "Collaborate, share ideas, and grow together.",
-      opportunity: "Shall we build an opportunity together?",
-      opportunityText:
-        "I am open to Junior Front-End Developer opportunities.",
-      button: "Contact me",
-      note: "Detailed education dates and work experience will be added once confirmed.",
-    },
-  };
-
-  const t = content[language];
-
   return (
-    <main className="min-h-screen bg-[#080d19] text-white">
-      <header className="border-b border-white/10">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6">
-          <Link href="/" className="text-xl font-bold tracking-wider">
-            T<span className="text-cyan-400">.</span>BASBUNAR
+    <main className="min-h-screen overflow-hidden bg-black text-white">
+      <section className="relative border-b border-white/10 px-6 pb-20 pt-28 sm:px-10 lg:px-16 lg:pb-28">
+        <div className="pointer-events-none absolute -right-32 top-0 h-96 w-96 rounded-full bg-blue-600/15 blur-[130px]" />
+        <div className="relative mx-auto max-w-7xl">
+          <p className="text-xs font-bold tracking-[0.35em] text-blue-400">
+            OPPORTUNITÉS PROFESSIONNELLES
+          </p>
+          <h1 className="mt-7 max-w-5xl text-5xl font-black leading-tight sm:text-6xl lg:text-7xl">
+            Construire la suite
+            <span className="block text-blue-500">de mon parcours.</span>
+          </h1>
+          <p className="mt-8 max-w-2xl text-lg leading-9 text-white/65">
+            Je souhaite rejoindre une équipe de développement dans laquelle
+            je pourrai contribuer, apprendre et évoluer en tant que
+            développeur Front-End Junior.
+          </p>
+          <Link
+            href="/contact"
+            className="mt-10 inline-flex rounded-lg bg-blue-600 px-7 py-4 text-sm font-bold text-white shadow-[0_0_25px_rgba(37,99,235,0.3)] transition hover:-translate-y-1 hover:bg-blue-500"
+          >
+            Échanger sur une opportunité ↗
           </Link>
-
-          <nav className="hidden items-center gap-7 text-sm text-gray-300 md:flex">
-            <Link href="/">{t.home}</Link>
-            <Link href="/about">{t.about}</Link>
-            <Link href="/skills">{t.skills}</Link>
-            <Link href="/projects">{t.projects}</Link>
-            <Link href="/contact">{t.contact}</Link>
-          </nav>
-
-          <div className="flex gap-2 text-sm">
-            <button
-              onClick={() => setLanguage("FR")}
-              className={`rounded-md px-3 py-2 ${language === "FR" ? "bg-cyan-400 text-[#080d19]" : "text-gray-400"}`}
-            >
-              FR
-            </button>
-            <button
-              onClick={() => setLanguage("EN")}
-              className={`rounded-md px-3 py-2 ${language === "EN" ? "bg-cyan-400 text-[#080d19]" : "text-gray-400"}`}
-            >
-              EN
-            </button>
-          </div>
         </div>
-      </header>
+      </section>
 
-      <section className="mx-auto max-w-7xl px-6 pb-20 pt-24">
-        <p className="mb-5 text-sm font-semibold tracking-[0.3em] text-cyan-400">
-          {t.eyebrow}
-        </p>
-
-        <h1 className="mb-6 text-5xl font-bold md:text-7xl">
-          {t.title}<span className="text-cyan-400">.</span>
-        </h1>
-
-        <p className="max-w-3xl text-lg leading-8 text-gray-400">
-          {t.intro}
-        </p>
-
-        <div className="mt-16 grid gap-12 md:grid-cols-[1fr_2fr]">
-          <div>
-            <h2 className="text-2xl font-bold">{t.journey}</h2>
-            <div className="mt-6 h-1 w-16 rounded-full bg-cyan-400" />
-          </div>
-
-          <div className="relative border-l border-cyan-400/30 pl-8">
-            <div className="absolute -left-[7px] top-1 h-3 w-3 rounded-full bg-cyan-400" />
-            <p className="mb-3 text-sm font-semibold text-cyan-400">
-              {language === "FR" ? "FORMATION" : "EDUCATION"}
+      <section className="px-6 py-24 sm:px-10 lg:px-16">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-12">
+            <p className="text-xs font-bold tracking-[0.3em] text-blue-400">
+              MON PROJET PROFESSIONNEL
             </p>
-            <h3 className="mb-4 text-2xl font-bold">{t.stage}</h3>
-            <p className="leading-8 text-gray-400">{t.education}</p>
-            <p className="mt-5 text-xs text-gray-500">{t.note}</p>
+            <h2 className="mt-4 text-3xl font-bold sm:text-4xl">
+              Ce que je recherche
+            </h2>
+          </div>
+
+          <div className="grid gap-5 lg:grid-cols-3">
+            {objectives.map((objective) => (
+              <article
+                key={objective.number}
+                className="rounded-2xl border border-white/10 bg-[#080808] p-7 transition hover:-translate-y-1 hover:border-blue-500/50"
+              >
+                <span className="text-sm font-bold tracking-widest text-blue-400">
+                  {objective.number}
+                </span>
+                <h3 className="mt-8 text-xl font-bold">
+                  {objective.title}
+                </h3>
+                <p className="mt-4 leading-7 text-white/60">
+                  {objective.description}
+                </p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="border-y border-white/10 bg-[#0c1423]">
-        <div className="mx-auto max-w-7xl px-6 py-20">
-          <p className="mb-4 text-sm font-semibold tracking-widest text-cyan-400">
-            {t.current}
+      <section className="border-y border-white/10 bg-[#050505] px-6 py-20 sm:px-10 lg:px-16">
+        <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-[1fr_1fr] md:items-center">
+          <div>
+            <p className="text-xs font-bold tracking-[0.3em] text-blue-400">
+              MON PROFIL
+            </p>
+            <h2 className="mt-5 text-3xl font-bold leading-tight sm:text-4xl">
+              Développeur Front-End Junior
+            </h2>
+            <p className="mt-5 leading-8 text-white/60">
+              Basé à Paris, je m'intéresse à la création d'interfaces
+              modernes, à la qualité du code et au développement
+              d'applications web.
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-blue-500/25 bg-[#080b12] p-7 sm:p-9">
+            <p className="text-xs font-bold tracking-[0.25em] text-blue-400">
+              COORDONNÉES PROFESSIONNELLES
+            </p>
+            <h3 className="mt-5 text-2xl font-bold">Tayyib BASBUNAR</h3>
+            <p className="mt-2 text-sm text-white/50">Paris, France</p>
+
+            <div className="mt-7 space-y-4 border-t border-white/10 pt-6 text-sm">
+              <a
+                href="mailto:basbunartayyib@gmail.com"
+                className="block break-all text-white/75 transition hover:text-blue-300"
+              >
+                basbunartayyib@gmail.com
+              </a>
+              <a
+                href="tel:+33783072540"
+                className="block text-white/75 transition hover:text-blue-300"
+              >
+                +33 7 83 07 25 40
+              </a>
+              <a
+                href="https://www.linkedin.com/in/tayyib-basbunar/"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-block text-blue-400 transition hover:text-blue-300"
+              >
+                Profil LinkedIn ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="px-6 py-24 sm:px-10 lg:px-16">
+        <div className="mx-auto max-w-7xl rounded-2xl border border-blue-500/25 bg-gradient-to-br from-blue-950/50 via-[#080808] to-black p-8 sm:p-14">
+          <p className="text-xs font-bold tracking-[0.3em] text-blue-400">
+            ENTRONS EN CONTACT
           </p>
-          <h2 className="mb-6 max-w-2xl text-3xl font-bold md:text-4xl">
-            {language === "FR"
-              ? "Prêt à évoluer dans une équipe de développement."
-              : "Ready to grow within a development team."}
+          <h2 className="mt-5 max-w-3xl text-4xl font-bold leading-tight sm:text-5xl">
+            Une opportunité ou un projet à
+            <span className="text-blue-400"> partager ?</span>
           </h2>
-          <p className="max-w-3xl leading-8 text-gray-400">
-            {t.currentText}
+          <p className="mt-6 max-w-2xl leading-8 text-white/60">
+            Je serais ravi d'échanger avec vous et d'en apprendre davantage
+            sur vos besoins.
           </p>
+          <Link
+            href="/contact"
+            className="mt-9 inline-flex rounded-lg bg-blue-600 px-7 py-4 text-sm font-bold text-white transition hover:-translate-y-1 hover:bg-blue-500"
+          >
+            Contacter Tayyib ↗
+          </Link>
         </div>
       </section>
-
-      <section className="mx-auto max-w-7xl px-6 py-20">
-        <h2 className="mb-10 text-3xl font-bold">{t.values}</h2>
-
-        <div className="grid gap-6 md:grid-cols-3">
-          {[
-            [t.value1, t.value1Text],
-            [t.value2, t.value2Text],
-            [t.value3, t.value3Text],
-          ].map(([title, description]) => (
-            <article
-              key={title}
-              className="rounded-2xl border border-white/10 bg-[#101827] p-7"
-            >
-              <div className="mb-5 h-1 w-12 rounded-full bg-cyan-400" />
-              <h3 className="mb-3 text-xl font-semibold">{title}</h3>
-              <p className="leading-7 text-gray-400">{description}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="px-6 py-20 text-center">
-        <h2 className="mb-4 text-3xl font-bold">{t.opportunity}</h2>
-        <p className="mb-8 text-gray-400">{t.opportunityText}</p>
-        <Link
-          href="/contact"
-          className="inline-block rounded-lg bg-cyan-400 px-8 py-4 font-semibold text-[#080d19] hover:bg-cyan-300"
-        >
-          {t.button}
-        </Link>
-      </section>
-
-      <footer className="border-t border-white/10 px-6 py-8 text-center text-sm text-gray-500">
-        © {new Date().getFullYear()} Tayyib BASBUNAR. All rights reserved.
-      </footer>
     </main>
   );
 }

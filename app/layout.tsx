@@ -1,10 +1,8 @@
 
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
-import { Suspense } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Suspense } from "react";
 import "./globals.css";
-
 import SiteHeader from "./components/SiteHeader";
 import SiteFooter from "./components/SiteFooter";
 
@@ -20,65 +18,53 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Tayyib BASBUNAR | Front-End Developer",
+    default: "Tayyib BASBUNAR | Développeur Front-End",
     template: "%s | Tayyib BASBUNAR",
   },
   description:
-    "Discover the portfolio of Tayyib BASBUNAR, a Front-End Developer based in Paris, France, passionate about React, Next.js, TypeScript and modern web development.",
+    "Découvrez le portfolio de Tayyib BASBUNAR, développeur Front-End Junior basé à Paris. Projets, compétences et parcours en développement web.",
   keywords: [
     "Tayyib BASBUNAR",
-    "Front-End Developer",
-    "React Developer",
-    "Next.js Developer",
+    "Développeur Front-End",
+    "React",
+    "Next.js",
     "TypeScript",
-    "Web Development",
-    "Paris Developer",
-    "Developer Portfolio",
+    "JavaScript",
+    "Portfolio développeur",
+    "Paris",
   ],
   authors: [{ name: "Tayyib BASBUNAR" }],
   creator: "Tayyib BASBUNAR",
+  metadataBase: new URL("https://tayyib-portfolio-roan.vercel.app"),
   openGraph: {
-    title: "Tayyib BASBUNAR | Front-End Developer",
+    title: "Tayyib BASBUNAR | Développeur Front-End",
     description:
-      "Explore the professional portfolio of Tayyib BASBUNAR, showcasing web development skills, technologies and projects.",
+      "Portfolio professionnel de Tayyib BASBUNAR, développeur Front-End Junior à Paris.",
     type: "website",
     locale: "fr_FR",
-    alternateLocale: ["en_US"],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Tayyib BASBUNAR | Front-End Developer",
-    description:
-      "Explore the portfolio, technical skills and projects of Tayyib BASBUNAR.",
-  },
-  robots: {
-    index: true,
-    follow: true,
+    siteName: "Tayyib BASBUNAR",
   },
 };
 
 export default function RootLayout({
   children,
-}: {
-  children: ReactNode;
-}) {
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
-    <html
-      lang="fr"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="flex min-h-full flex-col">
-        <Suspense
-          fallback={
-            <header className="h-[73px] border-b border-white/10 bg-[#080d19]" />
-          }
-        >
-          <SiteHeader />
-        </Suspense>
+    <html lang="fr">
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} min-h-screen bg-black font-sans text-white antialiased`}
+      >
+        <div className="flex min-h-screen flex-col">
+          <Suspense fallback={<div className="h-20 bg-black" />}>
+            <SiteHeader />
+          </Suspense>
 
-        <div className="flex-1">{children}</div>
+          <div className="flex-1">{children}</div>
 
-        <SiteFooter />
+          <SiteFooter />
+        </div>
       </body>
     </html>
   );
