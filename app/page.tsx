@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 import {
   ArrowDown, ArrowRight, ArrowUpRight, CheckCircle2, Code2,
-  Download, Github, Globe, Mail, MapPin, Menu, Moon,
+  Download, Globe, Mail, MapPin, Menu, Moon,
   Send, Sun, X, Phone
 } from "lucide-react";
 
@@ -47,7 +47,7 @@ const projects = [
 ];
 
 const socials = [
-  { label: "GitHub", href: "https://github.com/tbasdev57", Icon: Github },
+  { label: "GitHub", href: "https://github.com/tbasdev57", Icon: Code2 },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/tayyib-basbunar/", Icon: Globe },
   { label: "WhatsApp", href: "https://wa.me/33783072540", Icon: Phone },
   { label: "Email", href: "mailto:basbunartayyib@gmail.com", Icon: Mail },
@@ -284,7 +284,7 @@ export default function HomePage() {
                     <div className="project-tags">
                       {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
                       <a href="https://github.com/tbasdev57" target="_blank" rel="noreferrer">
-                        <Github size={13} /> GitHub
+                        <Code2 size={13} /> GitHub
                       </a>
                     </div>
                   </div>
