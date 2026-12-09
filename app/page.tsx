@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import {
   ArrowDown, ArrowRight, ArrowUpRight, CheckCircle2, Code2,
   Download, Github, Globe, Mail, MapPin, Menu, Moon,
-  Send, Sun, X, Linkedin, Phone
+  Send, Sun, X, Phone
 } from "lucide-react";
 
 const technologies = [
@@ -48,7 +48,7 @@ const projects = [
 
 const socials = [
   { label: "GitHub", href: "https://github.com/tbasdev57", Icon: Github },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/tayyib-basbunar/", Icon: Linkedin },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/tayyib-basbunar/", Icon: Globe },
   { label: "WhatsApp", href: "https://wa.me/33783072540", Icon: Phone },
   { label: "Email", href: "mailto:basbunartayyib@gmail.com", Icon: Mail },
 ];
